@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Enterprise RAG</title>
+<link rel="stylesheet" href="/static/app.css?v=5">
+</head>
+<body>
+<!-- Shared gradients / filters. Kept off-screen (not display:none) so url(#id) references keep working. -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+  <linearGradient id="g-l1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9adff"/><stop offset="1" stop-color="#7a5cff"/></linearGradient>
+  <linearGradient id="g-l2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8d7bff"/><stop offset="1" stop-color="#5240e0"/></linearGradient>
+  <linearGradient id="g-l3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6552f0"/><stop offset="1" stop-color="#2f6bff"/></linearGradient>
+  <linearGradient id="g-slab-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b3fe8"/><stop offset="1" stop-color="#2a2a86"/></linearGradient>
+  <linearGradient id="g-slab-l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a30b8"/><stop offset="1" stop-color="#16185e"/></linearGradient>
+  <linearGradient id="g-slab-r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4fd0"/><stop offset="1" stop-color="#14206b"/></linearGradient>
+  <linearGradient id="g-area-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b8bff" stop-opacity=".42"/><stop offset="1" stop-color="#3b8bff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="g-area-violet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d6bff" stop-opacity=".38"/><stop offset="1" stop-color="#8d6bff" stop-opacity="0"/></linearGradient>
+  <filter id="f-glow" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="14"/></filter>
+</defs></svg>
+
+<section id="login" class="hidden">
+  <div class="hero">
+    <div class="hero-brand">
+      <svg class="logo-lg" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 45 13.5 24 24 3 13.5Z" fill="url(#g-l1)"/><path d="M3 20.5 24 31 45 20.5V25.5L24 36 3 25.5Z" fill="url(#g-l2)"/><path d="M3 29 24 39.5 45 29V34L24 44.5 3 34Z" fill="url(#g-l3)"/></svg>
+      <div class="hero-name">Enterprise RAG</div>
+      <div class="hero-tag">Smart · Secure · Intelligent</div>
+    </div>
+    <svg class="hero-art" viewBox="0 0 440 330" role="img" aria-label="Layered documents protected by access control">
+<ellipse cx="220" cy="285" rx="170" ry="30" fill="#6d4af0" opacity=".5" filter="url(#f-glow)"/>
+<polygon points="70,238 220,313.0 220,329.0 70,254" fill="url(#g-slab-l)"/><polygon points="220,313.0 370,238 370,254 220,329.0" fill="url(#g-slab-r)"/><polygon points="220,163.0 370,238 220,313.0 70,238" fill="url(#g-slab-top)"/><polygon points="70,238 220,163.0 370,238 220,313.0" fill="none" stroke="#9d8bff" stroke-opacity=".55" stroke-width="1.2"/>
+<polygon points="94,196 220,259.0 220,275.0 94,212" fill="url(#g-slab-l)"/><polygon points="220,259.0 346,196 346,212 220,275.0" fill="url(#g-slab-r)"/><polygon points="220,133.0 346,196 220,259.0 94,196" fill="url(#g-slab-top)"/><polygon points="94,196 220,133.0 346,196 220,259.0" fill="none" stroke="#9d8bff" stroke-opacity=".55" stroke-width="1.2"/>
+<polygon points="120,156 220,206.0 220,222.0 120,172" fill="url(#g-slab-l)"/><polygon points="220,206.0 320,156 320,172 220,222.0" fill="url(#g-slab-r)"/><polygon points="220,106.0 320,156 220,206.0 120,156" fill="url(#g-slab-top)"/><polygon points="120,156 220,106.0 320,156 220,206.0" fill="none" stroke="#9d8bff" stroke-opacity=".55" stroke-width="1.2"/>
+<polygon points="128,62 166,81.0 166,131.0 128,112" fill="#141d4d" stroke="#7aa2ff" stroke-width="1.3"/><line x1="134.84" y1="80.42" x2="158.4" y2="92.2" stroke="#8fb4ff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/><line x1="134.84" y1="90.42" x2="158.4" y2="102.2" stroke="#8fb4ff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/><line x1="134.84" y1="100.42" x2="160.3" y2="113.15" stroke="#8fb4ff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+<polygon points="178,38 216,57.0 216,107.0 178,88" fill="#141d4d" stroke="#7aa2ff" stroke-width="1.3"/><line x1="184.84" y1="56.42" x2="208.4" y2="68.2" stroke="#8fb4ff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/><line x1="184.84" y1="66.42" x2="208.4" y2="78.2" stroke="#8fb4ff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/><line x1="184.84" y1="76.42" x2="210.3" y2="89.15" stroke="#8fb4ff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+<polygon points="230,20 268,39.0 268,89.0 230,70" fill="#141d4d" stroke="#7aa2ff" stroke-width="1.3"/><line x1="236.84" y1="38.42" x2="260.4" y2="50.19999999999999" stroke="#8fb4ff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/><line x1="236.84" y1="48.42" x2="260.4" y2="60.19999999999999" stroke="#8fb4ff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/><line x1="236.84" y1="58.42" x2="262.3" y2="71.15" stroke="#8fb4ff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+<polygon points="282,52 320,71.0 320,121.0 282,102" fill="#141d4d" stroke="#7aa2ff" stroke-width="1.3"/><line x1="288.84" y1="70.42" x2="312.4" y2="82.19999999999999" stroke="#8fb4ff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/><line x1="288.84" y1="80.42" x2="312.4" y2="92.19999999999999" stroke="#8fb4ff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/><line x1="288.84" y1="90.42" x2="314.3" y2="103.15" stroke="#8fb4ff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+<g transform="translate(220 140)"><path d="M0 -20 -17 -12 V4 C-17 14 -9 21 0 25 9 21 17 14 17 4 V-12Z" fill="#6d3cf6" stroke="#cbbcff" stroke-width="1.6"/><path d="M-7 3 -2 8 8 -4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>
+    <div class="hero-copy">
+      <h1>Your Enterprise Knowledge, <span class="grad">Powered by AI</span></h1>
+      <p>Ask. Discover. Get Accurate Answers.</p>
+    </div>
+    <ul class="hero-feats">
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3-6 7-6s7 2.4 7 6"/></svg><span>Role-Based<br>Access</span></li>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Secure<br>Authentication</span></li>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span>Powered by<br>Local AI</span></li>
+    </ul>
+  </div>
+
+  <div class="login-side">
+    <button type="button" id="login-theme" class="icon-btn login-theme" aria-label="Switch theme"></button>
+    <div class="login-card">
+      <form id="login-form" autocomplete="on">
+        <h2>Welcome Back</h2>
+        <p class="sub">Sign in to your account</p>
+        <div id="login-ok" class="notice" role="status"></div>
+        <label class="sr" for="u">Email or username</label>
+        <div class="field"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <input id="u" name="username" placeholder="Enter your email or username" autocomplete="username" required></div>
+        <label class="sr" for="p">Password</label>
+        <div class="field"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <input id="p" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+          <button type="button" id="pw-toggle" class="field-btn" aria-label="Show password" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+        <div class="login-opts">
+          <label class="check"><input type="checkbox" id="remember"><span>Remember me</span></label>
+          <button type="button" id="forgot" class="link">Forgot password?</button>
+        </div>
+        <button id="login-btn" class="btn primary wide" type="submit">Sign In</button>
+        <div id="login-err" class="error" role="alert"></div>
+        <div class="sso hidden" id="sso-login"><div class="or"><span>or</span></div>
+          <button type="button" class="btn google wide" data-google><svg class="g-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.46a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.56-5.17 3.56-8.81z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.94-2.91l-3.88-3a7.2 7.2 0 0 1-10.7-3.78H1.34v3.09A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.36 14.31a7.2 7.2 0 0 1 0-4.62V6.6H1.34a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.75c1.76 0 3.34.6 4.58 1.8l3.43-3.43C17.95 1.19 15.23 0 12 0A12 12 0 0 0 1.34 6.6l4.02 3.09C6.3 6.86 8.9 4.75 12 4.75z"/></svg>Continue with Google</button></div>
+        <p class="switch hidden" id="to-signup">New here? <button type="button" class="link" id="show-signup">Create an account</button></p>
+        <div class="or"><span>or try a demo account</span></div>
+        <div id="demo-logins" class="demo"></div>
+      </form>
+
+      <form id="signup-form" class="hidden" autocomplete="on">
+        <h2>Create your account</h2>
+        <p class="sub" id="signup-sub">Sign up with your email</p>
+        <label class="sr" for="su-name">Username</label>
+        <div class="field"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <input id="su-name" name="username" placeholder="Choose a username" autocomplete="username" required minlength="3" maxlength="64"></div>
+        <label class="sr" for="su-email">Email</label>
+        <div class="field"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <input id="su-email" name="email" type="email" placeholder="Enter your email" autocomplete="email" required maxlength="254"></div>
+        <label class="sr" for="su-pass">Password</label>
+        <div class="field"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <input id="su-pass" name="password" type="password" placeholder="Create a password (8+ characters)" autocomplete="new-password" required minlength="8" maxlength="72"></div>
+        <label class="sr" for="su-pass2">Confirm password</label>
+        <div class="field"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <input id="su-pass2" type="password" placeholder="Confirm your password" autocomplete="new-password" required minlength="8" maxlength="72"></div>
+        <button id="signup-btn" class="btn primary wide" type="submit">Create account</button>
+        <div id="signup-err" class="error" role="alert"></div>
+        <div class="sso hidden" id="sso-signup"><div class="or"><span>or</span></div>
+          <button type="button" class="btn google wide" data-google><svg class="g-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.46a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.56-5.17 3.56-8.81z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.94-2.91l-3.88-3a7.2 7.2 0 0 1-10.7-3.78H1.34v3.09A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.36 14.31a7.2 7.2 0 0 1 0-4.62V6.6H1.34a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.75c1.76 0 3.34.6 4.58 1.8l3.43-3.43C17.95 1.19 15.23 0 12 0A12 12 0 0 0 1.34 6.6l4.02 3.09C6.3 6.86 8.9 4.75 12 4.75z"/></svg>Sign up with Google</button></div>
+        <p class="switch">Already have an account? <button type="button" class="link" id="show-login">Sign in</button></p>
+      </form>
+    </div>
+    <p class="login-foot">Enterprise RAG System v2</p>
+  </div>
+</section>
+
+<div id="app" class="hidden">
+  <div id="scrim" class="scrim"></div>
+  <aside id="side" aria-label="Sidebar">
+    <div class="brand"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 45 13.5 24 24 3 13.5Z" fill="url(#g-l1)"/><path d="M3 20.5 24 31 45 20.5V25.5L24 36 3 25.5Z" fill="url(#g-l2)"/><path d="M3 29 24 39.5 45 29V34L24 44.5 3 34Z" fill="url(#g-l3)"/></svg><span>Enterprise RAG</span></div>
+    <nav id="nav" aria-label="Main"></nav>
+    <div class="spacer"></div>
+    <button class="nav-btn" id="logout"></button>
+    <div class="role-card" id="role-card"></div>
+  </aside>
+  <div class="shell">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu"></button>
+      <label class="search"><span class="sr">Search documents</span><span class="search-ico" id="search-ico"></span>
+        <input id="gsearch" type="search" placeholder="Search documents…" autocomplete="off"></label>
+      <div class="spacer"></div>
+      <button class="icon-btn" id="theme" aria-label="Switch theme"></button>
+      <div class="user-menu">
+        <button class="user-chip" id="user-chip" aria-haspopup="true" aria-expanded="false"></button>
+        <div class="menu hidden" id="menu" role="menu"></div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"></main>
+  </div>
+</div>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-card" id="modal-body"></div></div>
+<div id="toasts" aria-live="polite"></div>
+<script src="/static/app.js?v=5"></script>
+</body>
+</html>
